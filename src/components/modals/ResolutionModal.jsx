@@ -20,8 +20,6 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import CopyButton from "../CopyButton";
-import BotCopyReminder from "../BotCopyReminder";
-import { formatBotScript } from "../../lib/botScriptFormatter";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -306,7 +304,6 @@ const ResolutionModal = ({
                 {copyItems.map((item, idx) => (
                   <React.Fragment key={idx}>
                     <CopyButton text={item.text} label={item.label} />
-                    {item.label === "BOT COPY" && <BotCopyReminder />}
                   </React.Fragment>
                 ))}
               </div>
@@ -584,12 +581,6 @@ const ResolutionModal = ({
                             </>,
                             <Users size={16} />,
                             false,
-                            [
-                              {
-                                text: formatBotScript(getAnnouncementBody()),
-                                label: "BOT COPY",
-                              },
-                            ],
                           )}
                           {renderStep(
                             "reportBack",
@@ -669,15 +660,9 @@ const ResolutionModal = ({
                               <strong>
                                 【IC-Maintenance&Promo of providers】
                               </strong>
-                            </>,
-                            null,
-                            false,
-                            [
-                              {
-                                text: formatBotScript(getAnnouncementBody()),
-                                label: "BOT COPY",
-                              },
-                            ],
+                              </>,
+                              null,
+                              false,
                           )}
                           {renderStep(
                             "redmineUpdate",

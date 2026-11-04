@@ -12,12 +12,10 @@ import {
   Info,
 } from "lucide-react";
 import CopyButton from "../CopyButton";
-import BotCopyReminder from "../BotCopyReminder";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { generateUrgentScript } from "../../lib/scriptGenerator";
-import { formatBotScript } from "../../lib/botScriptFormatter";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -1231,16 +1229,6 @@ const EntryModal = ({
                         [IC-Main Announcement(No Stag)]
                       </span>
                     </p>
-                    <div
-                      className="flex flex-shrink-0 items-center gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <CopyButton
-                        text={formatBotScript(urgentBoWebData.scriptMsg)}
-                        label="BOT COPY"
-                      />
-                      <BotCopyReminder />
-                    </div>
                   </div>
                 </div>
 
@@ -1502,16 +1490,6 @@ const EntryModal = ({
                       >
                         3. Notify Merchants using the <b>BOT</b>
                       </span>
-                      <div
-                        className="ml-auto flex flex-shrink-0 items-center gap-2"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <CopyButton
-                          text={formatBotScript(urgentScript.startMessage)}
-                          label="BOT COPY"
-                        />
-                        <BotCopyReminder />
-                      </div>
                     </div>
                   )}
 
@@ -1565,15 +1543,6 @@ const EntryModal = ({
                     </label>
                     <div className="flex items-center gap-2">
                       <CopyButton text={urgentScript.startMessage} />
-                      {!isPartGame && (
-                        <>
-                          <CopyButton
-                            text={formatBotScript(urgentScript.startMessage)}
-                            label="BOT COPY"
-                          />
-                          <BotCopyReminder />
-                        </>
-                      )}
                     </div>
                   </div>
                   <div className="bg-white border border-red-200 rounded p-3 text-xs font-mono text-gray-800 whitespace-pre-wrap shadow-sm min-h-[120px]">
@@ -1677,16 +1646,6 @@ const EntryModal = ({
                         [IC-Main Group Announcement(NO stag)]
                       </span>
                     </p>
-                    <div
-                      className="flex flex-shrink-0 items-center gap-2"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <CopyButton
-                        text={formatBotScript(boWebData.scriptMsg)}
-                        label="BOT COPY"
-                      />
-                      <BotCopyReminder />
-                    </div>
                   </div>
                 </div>
 

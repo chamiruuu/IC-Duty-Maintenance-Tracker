@@ -1,11 +1,25 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabaseClient';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+import { useTheme } from './lib/theme';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './components/Dashboard';
 import Login from './components/Login';
 import ResetPassword from "./pages/ResetPassword"; // <-- Ensure this file exists!
 
+// Only the date/time pickers use MUI; everything else is themed in index.css
+const muiThemes = {
+  light: createTheme(),
+  dark: createTheme({
+    palette: {
+      mode: 'dark',
+      background: { default: '#1c1f24', paper: '#23272d' },
+    },
+  }),
+};
+
 function App() {
+  const theme = useTheme();
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -35,6 +49,7 @@ function App() {
   }
 
   return (
+    <ThemeProvider theme={muiThemes[theme]}>
     <BrowserRouter>
       <Routes>
         {/* Public Routes */}
@@ -60,6 +75,7 @@ function App() {
         />
       </Routes>
     </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

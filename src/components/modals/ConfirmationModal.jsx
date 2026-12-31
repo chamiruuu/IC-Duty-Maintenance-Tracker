@@ -41,7 +41,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, config = {}, loading = 
   const IconComponent = scheme.icon;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
         {/* Header with close button */}
         <div className={`flex items-start justify-between p-6 border-b ${scheme.accentColor} border`}>

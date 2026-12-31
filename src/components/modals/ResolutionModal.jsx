@@ -444,13 +444,13 @@ const ResolutionModal = ({
                   <div className="flex bg-gray-100 p-1 rounded-lg">
                     <button
                       onClick={() => setExtensionType("time")}
-                      className={`flex-1 py-2 text-xs font-bold rounded-md transition-all ${extensionType === "time" ? "bg-white shadow text-blue-600" : "text-gray-500 hover:text-gray-900"}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-md transition-all ${extensionType === "time" ? "bg-white dark:bg-gray-300 shadow text-blue-600" : "text-gray-500 hover:text-gray-900"}`}
                     >
                       New End Time
                     </button>
                     <button
                       onClick={() => setExtensionType("notice")}
-                      className={`flex-1 py-2 text-xs font-bold rounded-md transition-all ${extensionType === "notice" ? "bg-white shadow text-blue-600" : "text-gray-500 hover:text-gray-900"}`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-md transition-all ${extensionType === "notice" ? "bg-white dark:bg-gray-300 shadow text-blue-600" : "text-gray-500 hover:text-gray-900"}`}
                     >
                       Until Further Notice
                     </button>

@@ -1,1 +1,180 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Dark mode swaps the colour variables below, so ordinary classes such as
+ * bg-white or text-gray-500 adapt on their own. Use the dark: variant only
+ * when a single element needs something different.
+ *
+ * Text shades get their own variables because, for example, text-red-600 must
+ * brighten in dark mode while a bg-red-600 button must not. In light mode they
+ * equal Tailwind's normal colours.
+ */
+@theme {
+  --background-color-white: var(--color-white);
+  --border-color-gray-100: var(--color-gray-100);
+  --text-color-red-500: var(--color-red-500);
+  --text-color-red-600: var(--color-red-600);
+  --text-color-red-700: var(--color-red-700);
+  --text-color-red-800: var(--color-red-800);
+  --text-color-red-900: var(--color-red-900);
+  --text-color-orange-500: var(--color-orange-500);
+  --text-color-orange-600: var(--color-orange-600);
+  --text-color-orange-700: var(--color-orange-700);
+  --text-color-orange-800: var(--color-orange-800);
+  --text-color-orange-900: var(--color-orange-900);
+  --text-color-amber-500: var(--color-amber-500);
+  --text-color-amber-600: var(--color-amber-600);
+  --text-color-amber-700: var(--color-amber-700);
+  --text-color-amber-800: var(--color-amber-800);
+  --text-color-amber-900: var(--color-amber-900);
+  --text-color-green-500: var(--color-green-500);
+  --text-color-green-600: var(--color-green-600);
+  --text-color-green-700: var(--color-green-700);
+  --text-color-green-800: var(--color-green-800);
+  --text-color-green-900: var(--color-green-900);
+  --text-color-emerald-500: var(--color-emerald-500);
+  --text-color-emerald-600: var(--color-emerald-600);
+  --text-color-emerald-700: var(--color-emerald-700);
+  --text-color-emerald-800: var(--color-emerald-800);
+  --text-color-emerald-900: var(--color-emerald-900);
+  --text-color-blue-500: var(--color-blue-500);
+  --text-color-blue-600: var(--color-blue-600);
+  --text-color-blue-700: var(--color-blue-700);
+  --text-color-blue-800: var(--color-blue-800);
+  --text-color-blue-900: var(--color-blue-900);
+  --text-color-indigo-500: var(--color-indigo-500);
+  --text-color-indigo-600: var(--color-indigo-600);
+  --text-color-indigo-700: var(--color-indigo-700);
+  --text-color-indigo-800: var(--color-indigo-800);
+  --text-color-indigo-900: var(--color-indigo-900);
+  --text-color-purple-500: var(--color-purple-500);
+  --text-color-purple-600: var(--color-purple-600);
+  --text-color-purple-700: var(--color-purple-700);
+  --text-color-purple-800: var(--color-purple-800);
+  --text-color-purple-900: var(--color-purple-900);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Neutrals: charcoal surfaces, off-white text */
+  --background-color-white: #1c1f24;
+  --border-color-gray-100: #2b2f36;
+  --color-black: #f3f4f6;
+  --color-gray-50: #16191d;
+  --color-gray-100: #2b2f36;
+  --color-gray-200: #363b44;
+  --color-gray-300: #4a515c;
+  --color-gray-400: #8a929e;
+  --color-gray-500: #a0a7b2;
+  --color-gray-600: #b9bfc8;
+  --color-gray-700: #cdd2d9;
+  --color-gray-800: #dfe2e7;
+  --color-gray-900: #eceef1;
+  --color-slate-50: #16191d;
+  --color-slate-100: #2b2f36;
+  --color-slate-200: #363b44;
+  --color-slate-300: #4a515c;
+  --color-slate-400: #8a929e;
+  --color-slate-500: #a0a7b2;
+  --color-slate-600: #b9bfc8;
+  --color-slate-700: #cdd2d9;
+  --color-slate-800: #dfe2e7;
+  --color-slate-900: #eceef1;
+
+  /* Status colours: deep tints for backgrounds and borders, bright text */
+  --color-red-50: color-mix(in oklab, var(--color-red-500) 12%, #1c1f24);
+  --color-red-100: color-mix(in oklab, var(--color-red-500) 20%, #1c1f24);
+  --color-red-200: color-mix(in oklab, var(--color-red-500) 32%, #1c1f24);
+  --color-red-300: color-mix(in oklab, var(--color-red-500) 45%, #1c1f24);
+  --text-color-red-500: var(--color-red-400);
+  --text-color-red-600: var(--color-red-400);
+  --text-color-red-700: color-mix(in oklab, var(--color-red-400) 75%, white);
+  --text-color-red-800: color-mix(in oklab, var(--color-red-400) 55%, white);
+  --text-color-red-900: color-mix(in oklab, var(--color-red-400) 40%, white);
+  --color-orange-50: color-mix(in oklab, var(--color-orange-500) 12%, #1c1f24);
+  --color-orange-100: color-mix(in oklab, var(--color-orange-500) 20%, #1c1f24);
+  --color-orange-200: color-mix(in oklab, var(--color-orange-500) 32%, #1c1f24);
+  --color-orange-300: color-mix(in oklab, var(--color-orange-500) 45%, #1c1f24);
+  --text-color-orange-500: var(--color-orange-400);
+  --text-color-orange-600: var(--color-orange-400);
+  --text-color-orange-700: color-mix(in oklab, var(--color-orange-400) 75%, white);
+  --text-color-orange-800: color-mix(in oklab, var(--color-orange-400) 55%, white);
+  --text-color-orange-900: color-mix(in oklab, var(--color-orange-400) 40%, white);
+  --color-amber-50: color-mix(in oklab, var(--color-amber-500) 12%, #1c1f24);
+  --color-amber-100: color-mix(in oklab, var(--color-amber-500) 20%, #1c1f24);
+  --color-amber-200: color-mix(in oklab, var(--color-amber-500) 32%, #1c1f24);
+  --color-amber-300: color-mix(in oklab, var(--color-amber-500) 45%, #1c1f24);
+  --text-color-amber-500: var(--color-amber-400);
+  --text-color-amber-600: var(--color-amber-400);
+  --text-color-amber-700: color-mix(in oklab, var(--color-amber-400) 75%, white);
+  --text-color-amber-800: color-mix(in oklab, var(--color-amber-400) 55%, white);
+  --text-color-amber-900: color-mix(in oklab, var(--color-amber-400) 40%, white);
+  --color-green-50: color-mix(in oklab, var(--color-green-500) 12%, #1c1f24);
+  --color-green-100: color-mix(in oklab, var(--color-green-500) 20%, #1c1f24);
+  --color-green-200: color-mix(in oklab, var(--color-green-500) 32%, #1c1f24);
+  --color-green-300: color-mix(in oklab, var(--color-green-500) 45%, #1c1f24);
+  --text-color-green-500: var(--color-green-400);
+  --text-color-green-600: var(--color-green-400);
+  --text-color-green-700: color-mix(in oklab, var(--color-green-400) 75%, white);
+  --text-color-green-800: color-mix(in oklab, var(--color-green-400) 55%, white);
+  --text-color-green-900: color-mix(in oklab, var(--color-green-400) 40%, white);
+  --color-emerald-50: color-mix(in oklab, var(--color-emerald-500) 12%, #1c1f24);
+  --color-emerald-100: color-mix(in oklab, var(--color-emerald-500) 20%, #1c1f24);
+  --color-emerald-200: color-mix(in oklab, var(--color-emerald-500) 32%, #1c1f24);
+  --color-emerald-300: color-mix(in oklab, var(--color-emerald-500) 45%, #1c1f24);
+  --text-color-emerald-500: var(--color-emerald-400);
+  --text-color-emerald-600: var(--color-emerald-400);
+  --text-color-emerald-700: color-mix(in oklab, var(--color-emerald-400) 75%, white);
+  --text-color-emerald-800: color-mix(in oklab, var(--color-emerald-400) 55%, white);
+  --text-color-emerald-900: color-mix(in oklab, var(--color-emerald-400) 40%, white);
+  --color-blue-50: color-mix(in oklab, var(--color-blue-500) 12%, #1c1f24);
+  --color-blue-100: color-mix(in oklab, var(--color-blue-500) 20%, #1c1f24);
+  --color-blue-200: color-mix(in oklab, var(--color-blue-500) 32%, #1c1f24);
+  --color-blue-300: color-mix(in oklab, var(--color-blue-500) 45%, #1c1f24);
+  --text-color-blue-500: var(--color-blue-400);
+  --text-color-blue-600: var(--color-blue-400);
+  --text-color-blue-700: color-mix(in oklab, var(--color-blue-400) 75%, white);
+  --text-color-blue-800: color-mix(in oklab, var(--color-blue-400) 55%, white);
+  --text-color-blue-900: color-mix(in oklab, var(--color-blue-400) 40%, white);
+  --color-indigo-50: color-mix(in oklab, var(--color-indigo-500) 12%, #1c1f24);
+  --color-indigo-100: color-mix(in oklab, var(--color-indigo-500) 20%, #1c1f24);
+  --color-indigo-200: color-mix(in oklab, var(--color-indigo-500) 32%, #1c1f24);
+  --color-indigo-300: color-mix(in oklab, var(--color-indigo-500) 45%, #1c1f24);
+  --text-color-indigo-500: var(--color-indigo-400);
+  --text-color-indigo-600: var(--color-indigo-400);
+  --text-color-indigo-700: color-mix(in oklab, var(--color-indigo-400) 75%, white);
+  --text-color-indigo-800: color-mix(in oklab, var(--color-indigo-400) 55%, white);
+  --text-color-indigo-900: color-mix(in oklab, var(--color-indigo-400) 40%, white);
+  --color-purple-50: color-mix(in oklab, var(--color-purple-500) 12%, #1c1f24);
+  --color-purple-100: color-mix(in oklab, var(--color-purple-500) 20%, #1c1f24);
+  --color-purple-200: color-mix(in oklab, var(--color-purple-500) 32%, #1c1f24);
+  --color-purple-300: color-mix(in oklab, var(--color-purple-500) 45%, #1c1f24);
+  --text-color-purple-500: var(--color-purple-400);
+  --text-color-purple-600: var(--color-purple-400);
+  --text-color-purple-700: color-mix(in oklab, var(--color-purple-400) 75%, white);
+  --text-color-purple-800: color-mix(in oklab, var(--color-purple-400) 55%, white);
+  --text-color-purple-900: color-mix(in oklab, var(--color-purple-400) 40%, white);
+}
+
+/* Black buttons and badges turn light, so their white text turns dark */
+.dark :is(.bg-black, .bg-gray-900).text-white,
+.dark :is(.bg-black, .bg-gray-900) > .text-white {
+  color: #16191d;
+}
+
+/* Disabled grey buttons: dim the white label so they do not look clickable */
+.dark :is(.bg-gray-300, .bg-gray-400).text-white {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-400);
+}
+
+/* Modal backdrops and black shadows stay dark */
+.dark .fixed.inset-0:is([class*="bg-black/"], [class*="bg-gray-900/"]) {
+  background-color: rgb(0 0 0 / 0.6);
+}
+.dark [class*="shadow-black/"] {
+  --tw-shadow-color: rgb(0 0 0 / 0.3);
+}

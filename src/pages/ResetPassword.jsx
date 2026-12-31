@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from "../lib/supabaseClient";
 import { useNavigate } from 'react-router-dom';
 import { Lock, ChevronRight, Shield } from 'lucide-react';
+import ThemeToggle from "../components/ThemeToggle";
 
 export default function ResetPassword() {
   const [password, setPassword] = useState('');
@@ -48,6 +49,7 @@ export default function ResetPassword() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <ThemeToggle className="fixed top-4 right-4" />
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-slate-100">
         
         <div className="text-center mb-8">

@@ -29,7 +29,7 @@ const CancellationModal = ({ isOpen, onClose, item, onConfirm, loading }) => {
           <h3 className="text-sm font-bold text-red-800 uppercase tracking-wide flex items-center gap-2">
              <Ban size={16} /> Confirm Cancellation
           </h3>
-          <button onClick={onClose} className="text-red-300 hover:text-red-800"><X size={18} /></button>
+          <button onClick={onClose} className="text-red-300 dark:text-red-400 hover:text-red-800"><X size={18} /></button>
         </div>
 
         {/* Content */}

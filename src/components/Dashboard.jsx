@@ -66,6 +66,7 @@ import {
 
 import NotificationToast from "./NotificationToast";
 import NotificationMenu from "./NotificationMenu";
+import ThemeToggle from "./ThemeToggle";
 import EntryModal from "./modals/EntryModal";
 import CompletionModal from "./modals/CompletionModal";
 import UserModal from "./modals/UserModal";
@@ -1580,13 +1581,13 @@ const Dashboard = ({ session }) => {
             <div className="flex bg-gray-100 p-0.5 rounded-lg">
               <button
                 onClick={() => setView("pending")}
-                className={`flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold transition-all ${view === "pending" ? "bg-white shadow-sm text-black" : "text-gray-500 hover:text-gray-900"}`}
+                className={`flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold transition-all ${view === "pending" ? "bg-white dark:bg-gray-300 shadow-sm text-black" : "text-gray-500 hover:text-gray-900"}`}
               >
                 <LayoutList size={12} /> Pending
               </button>
               <button
                 onClick={() => setView("history")}
-                className={`flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold transition-all ${view === "history" ? "bg-white shadow-sm text-black" : "text-gray-500 hover:text-gray-900"}`}
+                className={`flex items-center gap-2 px-3 py-1 rounded-md text-xs font-bold transition-all ${view === "history" ? "bg-white dark:bg-gray-300 shadow-sm text-black" : "text-gray-500 hover:text-gray-900"}`}
               >
                 <HistoryIcon size={12} /> History
               </button>
@@ -1637,81 +1638,85 @@ const Dashboard = ({ session }) => {
               {getGreeting()}
             </span>
 
-            {/* NEW MANUAL BUTTON */}
-            <a
-              href="https://www.figma.com/deck/oxrxUCYdVs4w8hRUROWL8U/IC-Duty-Maintenance-Control?node-id=1-284&t=XDr6M6XCr94Rzi4H-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors flex items-center justify-center"
-              title="View Manual"
-            >
-              <BookOpen size={18} />
-            </a>
-
-            <button
-              onClick={() => setIsFeedbackModalOpen(true)}
-              className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-colors"
-              title="Submit Feedback"
-            >
-              <MessageSquarePlus size={18} />
-            </button>
-
-            <div className="relative">
-              <button
-                onClick={() => setIsNotifMenuOpen(!isNotifMenuOpen)}
-                className={`p-2 rounded-full transition-colors relative ${isNotifMenuOpen ? "bg-gray-100 text-black" : "text-gray-400 hover:text-black hover:bg-gray-50"}`}
+            <div className="flex items-center gap-1">
+              {/* NEW MANUAL BUTTON */}
+              <a
+                href="https://www.figma.com/deck/oxrxUCYdVs4w8hRUROWL8U/IC-Duty-Maintenance-Control?node-id=1-284&t=XDr6M6XCr94Rzi4H-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors flex items-center justify-center"
+                title="View Manual"
               >
-                <Bell size={18} />
-                {notificationHistory.length > 0 && (
-                  <div className="absolute top-1.5 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></div>
-                )}
+                <BookOpen size={18} />
+              </a>
+
+              <button
+                onClick={() => setIsFeedbackModalOpen(true)}
+                className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-colors"
+                title="Submit Feedback"
+              >
+                <MessageSquarePlus size={18} />
               </button>
-              <NotificationMenu
-                isOpen={isNotifMenuOpen}
-                onClose={() => setIsNotifMenuOpen(false)}
-                history={notificationHistory}
-                onClear={() => setNotificationHistory([])}
-              />
+
+              <ThemeToggle />
+
+              <div className="relative">
+                <button
+                  onClick={() => setIsNotifMenuOpen(!isNotifMenuOpen)}
+                  className={`p-2 rounded-full transition-colors relative ${isNotifMenuOpen ? "bg-gray-100 text-black" : "text-gray-400 hover:text-black hover:bg-gray-50"}`}
+                >
+                  <Bell size={18} />
+                  {notificationHistory.length > 0 && (
+                    <div className="absolute top-1.5 right-2 w-2 h-2 bg-red-500 rounded-full border border-white dark:border-gray-50"></div>
+                  )}
+                </button>
+                <NotificationMenu
+                  isOpen={isNotifMenuOpen}
+                  onClose={() => setIsNotifMenuOpen(false)}
+                  history={notificationHistory}
+                  onClear={() => setNotificationHistory([])}
+                />
+              </div>
+
+              {isHighLevel && (
+                <button
+                  onClick={() => setIsProviderManagerOpen(true)}
+                  className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-colors"
+                  title="Manage Providers"
+                >
+                  <Settings size={18} />
+                </button>
+              )}
+
+              {["admin", "leader"].includes(userProfile?.role) && (
+                <button
+                  onClick={() => setIsArchiveModalOpen(true)}
+                  className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  title="Data Archival Manager (Admins Only)"
+                >
+                  <Archive size={20} />
+                </button>
+              )}
+
+              {isHighLevel && (
+                <button
+                  onClick={() => {
+                    fetchUserList();
+                    setIsUserModalOpen(true);
+                  }}
+                  className="p-2 text-gray-500 hover:text-black hover:bg-gray-100 rounded-full transition-colors"
+                >
+                  <Users size={18} />
+                </button>
+              )}
+
+              <button
+                onClick={handleLogout}
+                className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
+              >
+                <LogOut size={18} />
+              </button>
             </div>
-
-            {isHighLevel && (
-              <button
-                onClick={() => setIsProviderManagerOpen(true)}
-                className="p-2 text-gray-400 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-colors"
-                title="Manage Providers"
-              >
-                <Settings size={18} />
-              </button>
-            )}
-
-            {["admin", "leader"].includes(userProfile?.role) && (
-              <button
-                onClick={() => setIsArchiveModalOpen(true)}
-                className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                title="Data Archival Manager (Admins Only)"
-              >
-                <Archive size={20} />
-              </button>
-            )}
-
-            {isHighLevel && (
-              <button
-                onClick={() => {
-                  fetchUserList();
-                  setIsUserModalOpen(true);
-                }}
-                className="p-2 text-gray-500 hover:text-black hover:bg-gray-100 rounded-full transition-colors"
-              >
-                <Users size={18} />
-              </button>
-            )}
-
-            <button
-              onClick={handleLogout}
-              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
-            >
-              <LogOut size={18} />
-            </button>
 
             <div className="h-4 w-px bg-gray-300"></div>
 

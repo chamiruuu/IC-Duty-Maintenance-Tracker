@@ -198,13 +198,13 @@ const UserModal = ({
                 <div className="flex bg-gray-100 p-0.5 rounded">
                   <button
                     onClick={() => setUserTab("list")}
-                    className={`px-3 py-1 text-[10px] font-bold rounded transition-colors ${userTab === "list" ? "bg-white shadow-sm text-black" : "text-gray-500"}`}
+                    className={`px-3 py-1 text-[10px] font-bold rounded transition-colors ${userTab === "list" ? "bg-white dark:bg-gray-300 shadow-sm text-black" : "text-gray-500"}`}
                   >
                     Users List
                   </button>
                   <button
                     onClick={() => setUserTab("create")}
-                    className={`px-3 py-1 text-[10px] font-bold rounded transition-colors ${userTab === "create" ? "bg-white shadow-sm text-black" : "text-gray-500"}`}
+                    className={`px-3 py-1 text-[10px] font-bold rounded transition-colors ${userTab === "create" ? "bg-white dark:bg-gray-300 shadow-sm text-black" : "text-gray-500"}`}
                   >
                     Create New
                   </button>

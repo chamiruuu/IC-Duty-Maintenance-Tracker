@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { Lock, Mail, ArrowRight, Loader2 } from 'lucide-react';
+import ThemeToggle from "./ThemeToggle";
 
 const Login = ({ onLogin }) => {
   const [loading, setLoading] = useState(false);
@@ -29,6 +30,7 @@ const Login = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <ThemeToggle className="fixed top-4 right-4" />
       <div className="w-full max-w-md bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden">
         
         {/* Header */}
